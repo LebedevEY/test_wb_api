@@ -5,8 +5,9 @@
         "target": "es2017",
         "esModuleInterop": true,
         "allowJs": true,
-        "checkJs": true,
+        "checkJs": false,
         "skipLibCheck": true,
+        "types": ["node"],
         "rootDir": "./src",
         "outDir": "./dist",
         "paths": {

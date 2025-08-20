@@ -33,7 +33,7 @@ services:
       - ${POSTGRES_PORT}
 
     ports:
-      - ${POSTGRES_PORT}:${POSTGRES_PORT}
+      - ${POSTGRES_HOST_PORT:-5433}:${POSTGRES_PORT}
 
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
@@ -51,6 +51,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+
+    env_file:
+      - .env
 
     environment:
       POSTGRES_HOST: postgres
@@ -76,5 +79,5 @@ services:
         max-size: 10m
         max-file: 5
 
-    command: [ "npm", "run", "start" ]
+    command: ["node","dist/app.js"]
     restart: unless-stopped
